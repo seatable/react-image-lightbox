@@ -9,12 +9,14 @@ export default {
   input: './src/index.js',
   output: [
     {
-      file: pkg.main,
+      dir: '.',
+      entryFileNames: pkg.main,
       format: 'cjs',
       exports: 'named',
     },
     {
-      file: pkg.module,
+      dir: '.',
+      entryFileNames: pkg.module,
       format: 'esm',
       exports: 'named',
     },
@@ -25,7 +27,7 @@ export default {
   ],
   plugins: [
     nodeResolve(),
-    postcss({ extract: './style.css' }),
+    postcss({ extract: 'style.css' }),
     commonjs({
       include: 'node_modules/**',
     }),

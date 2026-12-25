@@ -4,11 +4,11 @@
   "description": "A lightbox component for React.js",
   "scripts": {
     "build": "rollup -c",
-    "build:demo": "parcel build examples/cats/index.html --out-dir build --public-url ./",
+    "build:demo": "parcel build examples/cats/index.html --target demo",
     "clean": "rimraf dist style.css style.css.map",
     "clean:demo": "rimraf build",
-    "start": "parcel examples/cats/index.html",
-    "lint": "eslint .",
+    "start": "parcel examples/cats/index.html --target demo",
+    "lint": "cross-env DISABLE_V8_COMPILE_CACHE=1 eslint .",
     "prettier": "prettier --write \"./**/*.{md,js,css}\" \"!./{build,dist}/**\" \"!./style.css*\"",
     "prepublishOnly": "npm run lint && npm run test && npm run build",
     "test": "jest",
@@ -53,7 +53,6 @@
     "@babel/core": "^7.7.2",
     "@babel/preset-env": "^7.7.1",
     "@babel/preset-react": "^7.7.0",
-    "autoprefixer": "^9.4.7",
     "babel-eslint": "^10.0.3",
     "babel-jest": "^24.0.0",
     "coveralls": "^3.0.7",
@@ -70,23 +69,47 @@
     "gh-pages": "^5.0.0",
     "jest": "^24.9.0",
     "jest-enzyme": "^7.0.1",
-    "parcel-bundler": "^1.12.4",
+    "parcel": "^2.16.4",
+    "postcss": "^8.5.18",
     "prettier": "^1.19.1",
     "pretty-quick": "^2.0.1",
     "react": "^16.11.0",
     "react-dom": "^16.11.0",
     "rimraf": "^3.0.0",
-    "rollup": "^1.27.0",
+    "rollup": "^2.80.0",
     "rollup-plugin-babel": "^4.3.3",
     "rollup-plugin-commonjs": "^10.1.0",
     "rollup-plugin-node-resolve": "^5.2.0",
-    "rollup-plugin-postcss": "^2.0.3",
-    "standard-version": "^7.0.0"
+    "rollup-plugin-postcss": "^4.0.2",
+    "standard-version": "^9.5.0"
   },
   "keywords": [
     "react",
     "react-component",
     "image",
     "lightbox"
-  ]
+  ],
+  "overrides": {
+    "enzyme": {
+      "cheerio": "1.0.0-rc.12"
+    },
+    "flat-cache": {
+      "flatted": "^3.4.2"
+    },
+    "external-editor": {
+      "tmp": "^0.2.6"
+    },
+    "@mischnic/json-sourcemap": {
+      "@lezer/lr": "1.4.13"
+    },
+    "request": {
+      "form-data": "^2.5.6"
+    }
+  },
+  "targets": {
+    "demo": {
+      "distDir": "build",
+      "publicUrl": "./"
+    }
+  }
 }
